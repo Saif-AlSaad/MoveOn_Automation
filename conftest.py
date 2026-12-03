@@ -12,6 +12,7 @@ from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_
 
 from config.settings import settings
 from utils.logger import get_logger
+from utils.report_generator import generate_html_report
 from utils.screenshot_manager import capture_screenshot
 
 logger = get_logger(__name__)
@@ -59,6 +60,7 @@ def pytest_configure(config: pytest.Config) -> None:
         settings.logs_dir,
     ):
         directory.mkdir(parents=True, exist_ok=True)
+    config._moveon_runtime_records = {}  # type: ignore[attr-defined]
 
 
 @pytest.fixture(scope="session")
@@ -171,16 +173,61 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo):
 
     if report.when == "teardown":
         screenshot_path: Path | None = getattr(item, "failure_screenshot", None)
+        encoded_screenshot = ""
         if screenshot_path and screenshot_path.exists():
+            encoded_screenshot = base64.b64encode(screenshot_path.read_bytes()).decode("ascii")
             pytest_html = item.config.pluginmanager.getplugin("html")
             if pytest_html is not None:
-                encoded = base64.b64encode(screenshot_path.read_bytes()).decode("ascii")
                 extra = getattr(report, "extras", [])
                 extra.append(
                     pytest_html.extras.image(
-                        encoded,
+                        encoded_screenshot,
                         name="Failure Screenshot",
                         mime_type="image/png",
                     )
                 )
                 report.extras = extra
+
+        runtime_records = getattr(item.config, "_moveon_runtime_records", None)
+        if isinstance(runtime_records, dict):
+            markers = [
+                m.name
+                for m in item.iter_markers()
+                if m.name not in {"parametrize", "usefixtures", "skip", "skipif", "xfail"}
+            ]
+            trace_file = settings.traces_dir / f"{item.name}_trace.zip"
+            runtime_records[item.nodeid] = {
+                "tags": markers,
+                "screenshot_data_uri": (
+                    f"data:image/png;base64,{encoded_screenshot}" if encoded_screenshot else ""
+                ),
+                "trace_path": str(trace_file) if trace_file.exists() else "",
+            }
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    """Upgrade the generated HTML report with the interactive MoveOn dashboard."""
+    if getattr(config.option, "collectonly", False) or hasattr(config, "workerinput"):
+        return
+    runtime_records = getattr(config, "_moveon_runtime_records", {})
+    if not runtime_records:
+        return
+
+    html_opt = getattr(config.option, "htmlpath", None)
+    xml_opt = getattr(config.option, "xmlpath", None)
+    output_path = Path(html_opt) if html_opt else (settings.reports_dir / "pytest_report.html")
+    junit_path = Path(xml_opt) if xml_opt else (settings.reports_dir / "junit_results.xml")
+
+    runtime_meta = {
+        "browser": str(config.getoption("--browser-name", settings.browser)).capitalize(),
+        "mode": "Headed" if config.getoption("--headed", False) else "Headless",
+        "target_url": str(config.getoption("--target-url", settings.base_url)).rstrip("/"),
+    }
+    generated = generate_html_report(
+        output_path=output_path,
+        junit_path=junit_path,
+        runtime_records=runtime_records,
+        runtime_meta=runtime_meta,
+    )
+    if generated:
+        logger.info("Generated enhanced HTML dashboard: %s", generated)
