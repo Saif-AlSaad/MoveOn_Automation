@@ -1,0 +1,29 @@
+{
+  "order_types": [
+    "Buy And Ship For Me",
+    "Only Ship For Me"
+  ],
+  "source_countries": [
+    "China",
+    "USA",
+    "Pakistan"
+  ],
+  "contains_options": [
+    "Regular",
+    "Battery",
+    "Liquid",
+    "Chemical",
+    "Copy"
+  ],
+  "boundary_weights": {
+    "zero": "0",
+    "negative": "-5",
+    "valid_small": "1.5"
+  },
+  "sample_dimensions_cm": {
+    "length": "30",
+    "width": "20",
+    "height": "15"
+  },
+  "expected_required_error": "This field is required"
+}

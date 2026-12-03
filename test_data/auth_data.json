@@ -1,0 +1,28 @@
+{
+  "invalid_login": {
+    "email": "qa.nonexistent.user@example.invalid",
+    "password": "InvalidPassword#999"
+  },
+  "malformed_email": "not-a-valid-email",
+  "registration_mismatched_passwords": {
+    "full_name": "QA Test Automation",
+    "email": "qa.mismatch.test@example.invalid",
+    "password": "StrongPass#2026!",
+    "confirm_password": "DifferentPass#2026!"
+  },
+  "registration_weak_password": {
+    "full_name": "QA Boundary User",
+    "email": "qa.weakpass.test@example.invalid",
+    "password": "123",
+    "confirm_password": "123"
+  },
+  "expected_validation": {
+    "login_email_missing": "Email is missing",
+    "login_phone_missing": "Phone number is missing",
+    "login_password_missing": "Password is missing.",
+    "reg_name_missing": "Name is missing.",
+    "reg_email_missing": "Email is missing.",
+    "reg_password_missing": "Password is missing.",
+    "recovery_email_missing": "Email is missing."
+  }
+}

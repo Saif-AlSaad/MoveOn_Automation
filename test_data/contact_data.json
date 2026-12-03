@@ -1,0 +1,19 @@
+{
+  "support_expected": {
+    "email": "support@moveon.com.bd",
+    "phone": "+8809666786000",
+    "address_fragment": "Mirpur-DOHS, Dhaka 1216"
+  },
+  "expert_form_negative": {
+    "full_name": "QA Test User",
+    "invalid_email": "invalid-email-format",
+    "valid_email": "qa.test.no.submit@example.invalid",
+    "phone": "1700000000",
+    "reason": "Understand our pricing options.",
+    "message": "Automated QA validation check - not submitted."
+  },
+  "expected_validation": {
+    "required": "This field is required",
+    "privacy": "You must agree to our Privacy Policy."
+  }
+}

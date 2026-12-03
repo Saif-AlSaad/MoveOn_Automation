@@ -1,0 +1,26 @@
+# Environment & Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Generated Test Artifacts
+reports/pytest_report.html
+reports/junit_results.xml
+reports/allure-results/
+reports/allure-report/
+reports/traces/
+screenshots/*.png
+logs/*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

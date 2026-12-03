@@ -1,0 +1,40 @@
+{
+  "valid_keywords": [
+    "shoes",
+    "bag"
+  ],
+  "primary_keyword": "shoes",
+  "category_tile": "Bag",
+  "price_filter": {
+    "min": "500",
+    "max": "3000"
+  },
+  "no_result_keyword": "zzzz_nonexistent_moveon_qa_987654321",
+  "hive_tabs": [
+    "Fashion",
+    "Appliances",
+    "Men's Shoes"
+  ],
+  "top_categories": [
+    "Bag",
+    "Shoes",
+    "Jackets",
+    "Gadgets",
+    "Furniture",
+    "Women's Fashion"
+  ],
+  "expertise_cards": [
+    "Ship for Me Request",
+    "Request for Quotation",
+    "Talk to the Expert",
+    "Cost Calculator",
+    "Buy Order"
+  ],
+  "services_menu_items": [
+    "Buy & Ship For Me",
+    "Ship For Me",
+    "Request For Quotation",
+    "MoveOn Lens",
+    "Cost Calculator"
+  ]
+}
