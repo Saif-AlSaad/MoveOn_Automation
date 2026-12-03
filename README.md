@@ -160,3 +160,10 @@ All three report formats are pre-configured in `pytest.ini`:
 - No real orders, payments, RFQs, shipping requests, or live customer inquiries are submitted.
 - No live user accounts are created; registration and login tests validate client/server error handling using `.invalid` non-routable emails.
 - No credentials are hardcoded in source code; optional approved test accounts are loaded exclusively via `.env`.
+
+## Author
+
+**Saif Al Saad**  
+Software Engineering  
+Major: Software Testing & Quality Assurance  
+Daffodil International University
